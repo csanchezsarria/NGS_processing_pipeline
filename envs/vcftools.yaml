@@ -1,0 +1,13 @@
+name: vcftools_env
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - vcftools
+  - bcftools
+  - htslib
+  - r-base
+  - r-tidyverse
+  - r-optparse
+  - r-gridextra

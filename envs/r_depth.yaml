@@ -1,0 +1,10 @@
+name: r_depth_env
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - r-base
+  - r-ggplot2
+  - r-dplyr
+  - r-readr

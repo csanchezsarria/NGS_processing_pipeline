@@ -1,0 +1,8 @@
+channels:
+  - bioconda
+  - conda-forge
+  - anaconda
+dependencies:
+  - cutadapt=4.9
+  - perl
+  - py-bgzip

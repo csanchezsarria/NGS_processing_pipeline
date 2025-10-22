@@ -1,0 +1,116 @@
+# ---------------------------------------------
+# Define global variables
+# ---------------------------------------------
+Global:
+  dir: "/datas2/Cassava_NGS_2025/Cassava_PPD_GBS"
+  ref: "v81"
+  prefix: "PPD_GBS"
+
+# ---------------------------------------------
+# Config params
+# ---------------------------------------------
+reference:
+  v81:
+    path: "/datas3/Cassava/Cassava_basics/Reference/ReferenceGenome_8.1/assembly/Mesculenta_671_v8.0.chromosomes.fa"
+  v71:
+    path: "/datas3/Cassava/Cassava_basics/Reference/ReferenceGenome_7.1/assembly/Mesculenta_520_v7.1.chromosomes.fa"
+  v61:
+    path: "/datas3/Cassava/Cassava_basics/Reference/ReferenceGenome_6.1/assembly/Mesculenta_305_v6.chromosomes.fa"
+
+# Tools and resources
+demultiplexing:
+  re_enzyme: "apeKI"
+
+gbs:
+  path: /datas3/Cassava/Cassava_basics/Tools/Programs/gbstrim
+  gbstrim:
+    enzyme1: "EcoRI"
+    enzyme2: "none"
+    threads: 4
+    minlength: 50
+
+resync:
+  path: /datas3/Cassava/Cassava_basics/Tools/Programs/gbstrim
+  threads: 2
+  mem: 2000
+
+fastQC:
+  threads: 2
+  mem: 2000
+
+samtools:
+  cache: True
+  threads: 4
+
+bwa:
+  algorithm: "bwtsw"
+  sorting: "samtools"
+  sort_order: "coordinate"
+  threads: 8
+
+picard:
+  mem: 4000
+
+GATK:
+  interval_length: 1000000
+  HaplotypeCaller:
+    G: ["StandardAnnotation", "StandardHCAnnotation"]
+    kmer-size: [11, 17, 23, 29, 35, 41]
+    min_base-qual: 28
+    extra: ["--do-not-run-physical-phasing"]
+    threads: 8
+    mem: 16000
+  CombineGVCFs:
+    G: ["StandardAnnotation", "StandardHCAnnotation"]
+    threads: 4
+    mem: 32000
+  GenomicsDBImport:
+    genomicsdb-shared-posixfs-optimizations: TRUE
+    batch-size: 25
+    threads: 8
+    mem: 64000
+  GenotypeGVCFs:
+    max-alternate-alleles: 4
+    seconds-between-progress-updates: 60
+    extra: ["--only-output-calls-starting-in-intervals"]
+    mem: 64000
+  SelectVariants:
+    select-type-to-include: SNP
+    restrict-alleles-to: BIALLELIC
+    exclude-filtered: TRUE
+    threads: 20
+    mem: 16000
+  VariantFiltering:
+    threads: 20
+    mem: 16000
+    filters:
+      QD_filter: "QD < 2.0"
+      MQ_filter: "MQ < 40.0"
+      FS_filter: "FS > 60.0"
+      SOR_filter: "SOR > 3.0"
+      MQRankSum_filter: "MQRankSum < -12.5"
+      ReadPosRankSum_filter: "ReadPosRankSum < -8.0"
+
+bcftools:
+  path: "/datas3/Cassava/Cassava_basics/Tools/bcftools"
+  threads: 20
+  mem: 8000
+
+vcftools:
+  maf: 0.05
+  missingness: 0.90
+  threads: 20
+  mem: 8000
+
+BAM_plots:
+  batch_size: 50
+  order_by: "mean_depth"
+  decreasing: True
+
+VCF_stats_plots:
+  thresholds:
+    maf: 0.05
+    qual: 30
+    min_depth: 10
+    max_depth: 40
+    missingness: 0.1
